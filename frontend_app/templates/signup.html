@@ -1,0 +1,67 @@
+{% extends "layout.html" %}
+{% block title %}Registro{% endblock %}
+
+{% block content %}
+<section class="container-fluid px-0">
+  <div class="row g-0">
+    <div class="col-md-6 d-flex align-items-center justify-content-center" style="min-height: 80vh;">
+      <div class="p-4 p-md-5" style="max-width: 500px; width: 100%;">
+        <h1 class="mb-4">Registro</h1>
+        <p class="subtitle mb-4 mb-md-5">Únete a nuestra comunidad de aprendizaje y comienza tu camino hacia el éxito profesional.</p>
+        
+        {% if rerror %}
+          <div class="alert alert-danger border-0 bg-danger text-white">
+            {{ rerror_msg }}
+          </div>
+        {% elif success %}
+          <div class="alert alert-success border-0 bg-dark text-white">
+            Registro exitoso. <a href="{{ url_for('login') }}" class="text-white text-decoration-underline">Inicia sesión</a>
+          </div>
+        {% endif %}
+
+        <form method="POST" id="signupForm">
+          <div class="mb-4">
+            <label class="form-label">Nombre</label>
+            <input type="text" name="nombre" class="form-control" required>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Apellido</label>
+            <input type="text" name="apellido" class="form-control" required>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Correo electrónico</label>
+            <input type="email" name="email" class="form-control" required>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Contraseña</label>
+            <input type="password" name="passw" id="password" class="form-control" required>
+            <small class="text-muted">Mínimo 5 caracteres</small>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Registrarse</button>
+        </form>
+
+        <div class="mt-4 text-center">
+          <p>¿Ya tienes cuenta? <a href="{{ url_for('login') }}" class="text-dark text-decoration-underline">Inicia sesión</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 position-relative d-none d-md-block" style="min-height: 80vh;">
+      <div class="position-absolute rotate-box" style="width: 80%; height: 80%; top: 10%; right: 10%;">
+        <img src="{{ url_for('static', filename='img/signup.jpg') }}" alt="Estudiantes" class="w-100 h-100 object-fit-cover">
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.getElementById('signupForm').addEventListener('submit', function(event) {
+  const password = document.getElementById('password').value;
+  
+  if (password.length < 5) {
+    event.preventDefault();
+    showNotification('Error', 'La contraseña debe tener al menos 5 caracteres', 'error');
+    return false;
+  }
+});
+</script>
+{% endblock %}

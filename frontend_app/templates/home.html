@@ -1,0 +1,88 @@
+{% extends "layout.html" %}
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<section class="container-fluid px-0">
+  <div class="row g-0">
+    <div class="col-md-6 d-flex align-items-center" style="min-height: 60vh;">
+      <div class="p-4 p-md-5">
+        <h1 class="display-text mb-4">EFIWII</h1>
+        <p class="subtitle mb-4 mb-md-5">Formamos a los profesionales del mañana con los mejores expertos en ingeniería web, bases de datos y desarrollo de APIs modernas.</p>
+        <a href="{{ url_for('courses') }}" class="btn btn-primary">Explorar cursos</a>
+      </div>
+    </div>
+    <div class="col-md-6 position-relative" style="min-height: 60vh;">
+      <div class="position-absolute" style="width: 80%; height: 80%; top: 10%; left: 10%;">
+        <img src="{{ url_for('static', filename='img/2.jpg') }}" alt="Estudiantes" class="w-100 h-100 object-fit-cover">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container my-4 my-md-5 py-4 py-md-5">
+  <div class="row">
+    <div class="col-12 mb-4 mb-md-5">
+      <h2>Nuestros Servicios</h2>
+      <div class="divider"></div>
+    </div>
+  </div>
+  
+  <div class="row g-4 g-md-5">
+    <div class="col-md-4">
+      <div class="big-number">01</div>
+      <h3 class="mt-3">Profesores</h3>
+      <p class="subtitle">Contamos con expertos certificados en Python, MySQL, y tecnologías modernas para garantizar una enseñanza de calidad.</p>
+    </div>
+    <div class="col-md-4">
+      <div class="big-number">02</div>
+      <h3 class="mt-3">Clases</h3>
+      <p class="subtitle">Aula virtual intuitiva y prácticas guiadas que preparan a los alumnos para retos reales en el desarrollo web.</p>
+    </div>
+    <div class="col-md-4">
+      <div class="big-number">03</div>
+      <h3 class="mt-3">Progreso</h3>
+      <p class="subtitle">Cada estudiante puede seguir su progreso, ver los cursos donde está inscrito y mejorar su perfil profesional.</p>
+    </div>
+  </div>
+</section>
+
+<section class="container-fluid px-0 my-4 my-md-5">
+  <div class="row g-0">
+    <div class="col-md-6 order-2 order-md-1 d-flex align-items-center" style="background-color: #ff5a3d;">
+      <div class="p-4 p-md-5 text-white">
+        <h2 class="mb-4">Aprende con los mejores</h2>
+        <p class="mb-4">Nuestros cursos están diseñados para que adquieras habilidades prácticas y relevantes en el mercado laboral actual. Registrate ahora y obten un 5% de descuento el primer mes.</p>
+        <a href="{{ url_for('signup') }}" class="btn btn-light">Unete a Nosotros</a>
+      </div>
+    </div>
+    <div class="col-md-6 order-1 order-md-2 p-0">
+      <img src="{{ url_for('static', filename='img/banner.png') }}" alt="RE FORMA" class="w-100" style="height: 100%; object-fit: cover;">
+    </div>
+  </div>
+</section>
+
+<section class="container my-4 my-md-5 py-4 py-md-5">
+  <div class="row align-items-center">
+    <div class="col-md-6 mb-4 mb-md-0">
+      <div class="position-relative">
+        <img src="{{ url_for('static', filename='img/1.jpg') }}" alt="Progreso" class="w-100">
+      </div>
+    </div>
+    <div class="col-md-5 offset-md-1">
+      <h2 class="mb-4">Progreso personalizado</h2>
+      <p class="subtitle mb-4">Seguimiento detallado de tu avance en cada curso, con evaluaciones continuas y retroalimentación de los instructores.</p>
+      <div class="divider"></div>
+      <div class="row mt-4">
+        <div class="col-6">
+          <div class="big-number">24</div>
+          <p>Cursos disponibles</p>
+        </div>
+        <div class="col-6">
+          <div class="big-number">98</div>
+          <p>Estudiantes satisfechos</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

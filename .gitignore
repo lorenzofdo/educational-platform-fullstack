@@ -1,0 +1,20 @@
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDEs
+.idea/
+.vscode/
+
+# OS files
+desktop.ini
+
+# User uploads (personal data)
+frontend_app/static/uploads/users/

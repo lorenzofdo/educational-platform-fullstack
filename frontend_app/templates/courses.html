@@ -1,0 +1,149 @@
+{% extends "layout.html" %}
+{% block title %}Cursos{% endblock %}
+{% block content %}
+<section class="container my-4 my-md-5 py-4 py-md-5">
+  <div class="row">
+    <div class="col-12 mb-4 mb-md-5">
+      <h1>Cursos</h1>
+      <div class="divider"></div>
+    </div>
+  </div>
+  
+  <div class="row mb-4">
+    <div class="col-md-6 mb-3 mb-md-0">
+      <p class="subtitle">Explora nuestra selección de cursos diseñados para desarrollar tus habilidades técnicas.</p>
+    </div>
+    <div class="col-md-6 d-flex justify-content-md-end">
+      <div class="search-container w-100" style="max-width: 300px;">
+        <div class="input-group">
+          <input type="text" id="searchInput" class="form-control" placeholder="Buscar cursos">
+          <button class="btn btn-dark" id="searchButton">Buscar</button>
+        </div>
+        <div id="searchResults" class="search-results">
+          <!-- Resultados de búsqueda se mostrarán aquí -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    {% for curso in results %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card h-100">
+        <div class="position-relative">
+          {% set imagen_curso = get_imagen_curso(curso.id) %}
+          {% if imagen_curso %}
+            <img src="{{ url_for('static', filename=imagen_curso) }}" alt="{{ curso.nombre }}" class="card-img-top" style="height: 200px; object-fit: cover;">
+          {% else %}
+            <div style="height: 200px; background-color: #f8f8f8;" class="d-flex align-items-center justify-content-center">
+              <span class="display-4 fw-bold text-uppercase">{{ curso.nombre[:1] }}</span>
+            </div>
+          {% endif %}
+          {% if curso.disponibilidad %}
+            <div class="position-absolute top-0 end-0 m-3">
+              <span class="badge bg-dark">Disponible</span>
+            </div>
+          {% else %}
+            <div class="position-absolute top-0 end-0 m-3">
+              <span class="badge bg-secondary">No disponible</span>
+            </div>
+          {% endif %}
+        </div>
+        <div class="card-body p-4">
+          <h3 class="card-title h4">{{ curso.nombre }}</h3>
+          <p class="subtitle my-3">{{ curso.descripcion }}</p>
+          <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-3">
+            <span class="text-muted mb-2 mb-sm-0">{{ curso.duracion }}</span>
+            <a href="{{ url_for('usuarios_en_curso', id=curso.id) }}" class="text-decoration-underline text-dark">Ver inscritos</a>
+          </div>
+          
+          {% if curso.id in cursos_inscritos %}
+            <button class="btn btn-secondary w-100" disabled>Ya inscrito</button>
+          {% elif not curso.disponibilidad %}
+            <button class="btn btn-secondary w-100" disabled>No disponible</button>
+            <p class="text-center text-muted mt-2 small">Este curso no está disponible actualmente</p>
+          {% else %}
+            <form method="post" action="{{ url_for('inscribirse', curso_id=curso.id) }}">
+              <button class="btn btn-primary w-100" type="submit">Inscribirse</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+    const searchButton = document.getElementById('searchButton');
+    const courses = document.querySelectorAll('.col-md-6.col-lg-4');
+    
+    // Función para filtrar cursos
+    function filterCourses() {
+      const searchTerm = searchInput.value.toLowerCase();
+      let found = false;
+      
+      courses.forEach(course => {
+        const title = course.querySelector('.card-title').textContent.toLowerCase();
+        const description = course.querySelector('.subtitle').textContent.toLowerCase();
+        
+        if (title.includes(searchTerm) || description.includes(searchTerm)) {
+          course.style.display = '';
+          found = true;
+        } else {
+          course.style.display = 'none';
+        }
+      });
+      
+      // Mostrar mensaje si no se encontraron resultados
+      if (!found && searchTerm !== '') {
+        const noResults = document.getElementById('noResults');
+        if (!noResults) {
+          const div = document.createElement('div');
+          div.id = 'noResults';
+          div.className = 'col-12 text-center py-5';
+          div.innerHTML = `
+            <h3>No se encontraron resultados</h3>
+            <p>Intenta con otra búsqueda</p>
+          `;
+          document.querySelector('.row.g-4').appendChild(div);
+        }
+      } else {
+        const noResults = document.getElementById('noResults');
+        if (noResults) {
+          noResults.remove();
+        }
+      }
+    }
+    
+    // Evento de clic en el botón de búsqueda
+    searchButton.addEventListener('click', filterCourses);
+    
+    // Evento de presionar Enter en el campo de búsqueda
+    searchInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        filterCourses();
+        e.preventDefault();
+      }
+    });
+    
+    // Verificar si hay parámetros en la URL para mostrar notificaciones
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    if (urlParams.has('inscription_success')) {
+      showNotification('Inscripción exitosa', 'Te has inscrito correctamente al curso.', 'success');
+    }
+    
+    if (urlParams.has('inscription_cancelled')) {
+      showNotification('Inscripción anulada', 'Has anulado tu inscripción al curso.', 'info');
+    }
+    
+    if (urlParams.has('curso_no_disponible')) {
+      showNotification('Curso no disponible', 'Este curso no está disponible actualmente.', 'warning');
+    }
+  });
+</script>
+{% endblock %}

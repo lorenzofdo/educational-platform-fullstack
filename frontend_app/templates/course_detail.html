@@ -1,0 +1,80 @@
+{% extends "layout.html" %}
+{% block title %}Detalle del Curso{% endblock %}
+{% block content %}
+<section class="container-fluid px-0">
+  <div class="row g-0">
+    <div class="col-md-6 d-flex align-items-center" style="min-height: 60vh;">
+      <div class="p-4 p-md-5">
+        <h1 class="display-text mb-4">{{ curso.name }}</h1>
+        <p class="subtitle mb-4 mb-md-5">{{ curso.description }}</p>
+        <div class="d-flex flex-column flex-sm-row align-items-sm-center mb-4 gap-4">
+          <div class="me-0 me-sm-4">
+            <p class="mb-1 text-uppercase" style="font-size: 0.8rem;">Duración</p>
+            <p class="h4 mb-0">{{ curso.duration }} horas</p>
+          </div>
+          <div>
+            <p class="mb-1 text-uppercase" style="font-size: 0.8rem;">Disponibilidad</p>
+            <p class="h4 mb-0">{{ 'Sí' if curso.available else 'No' }}</p>
+          </div>
+        </div>
+        <div class="d-flex flex-column flex-sm-row gap-3">
+          <a href="{{ url_for('inscribirse', curso_id=curso.id) }}" class="btn btn-primary w-100 w-sm-auto">Inscribirse</a>
+          <a href="/courses" class="btn btn-outline-primary w-100 w-sm-auto">Volver a cursos</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 position-relative" style="min-height: 60vh;">
+      <div class="position-absolute" style="width: 80%; height: 80%; top: 10%; right: 10%; background-color: #ff5a3d;">
+        <div class="w-100 h-100 d-flex align-items-center justify-content-center">
+          <span class="display-1 text-white fw-bold">{{ curso.name[:1] }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container my-4 my-md-5 py-4 py-md-5">
+  <div class="row">
+    <div class="col-md-8">
+      <h2>Contenido del curso</h2>
+      <div class="divider"></div>
+      
+      <div class="mt-4">
+        <div class="d-flex align-items-center mb-3">
+          <div class="me-3 bg-dark text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">1</div>
+          <h3 class="h5 mb-0">Introducción</h3>
+        </div>
+        <p class="subtitle ms-5 ps-2">Fundamentos y conceptos básicos</p>
+        
+        <div class="d-flex align-items-center mb-3 mt-4">
+          <div class="me-3 bg-dark text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">2</div>
+          <h3 class="h5 mb-0">Desarrollo</h3>
+        </div>
+        <p class="subtitle ms-5 ps-2">Aplicación práctica de los conceptos</p>
+        
+        <div class="d-flex align-items-center mb-3 mt-4">
+          <div class="me-3 bg-dark text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">3</div>
+          <h3 class="h5 mb-0">Proyecto final</h3>
+        </div>
+        <p class="subtitle ms-5 ps-2">Implementación de un proyecto real</p>
+      </div>
+    </div>
+    
+    <div class="col-md-4">
+      <div class="accent-box">
+        <h3 class="h4 mb-4">Instructor</h3>
+        <div class="d-flex align-items-center mb-4">
+          <div class="bg-white text-dark rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px;">
+            <i class="bi bi-person-fill" style="font-size: 1.5rem;"></i>
+          </div>
+          <div>
+            <h4 class="h5 mb-0">Profesor Principal</h4>
+            <p class="mb-0">Experto en la materia</p>
+          </div>
+        </div>
+        <p>Más de 10 años de experiencia en el sector, especializado en desarrollo web y bases de datos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

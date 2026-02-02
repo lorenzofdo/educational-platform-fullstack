@@ -1,0 +1,468 @@
+/* Estilos generales */
+:root {
+  --primary: #ff5a3d;
+  --secondary: #000000;
+  --light: #ffffff;
+  --dark: #000000;
+  --gray: #f2f2f2;
+  --text-gray: #666666;
+  --success: #28a745;
+  --info: #17a2b8;
+  --warning: #ffc107;
+  --danger: #dc3545;
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: var(--light);
+  color: var(--dark);
+  line-height: 1.5;
+  padding-bottom: 60px;
+  overflow-x: hidden;
+}
+
+/* Tipografía */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+h2 {
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+h3 {
+  font-size: 2rem;
+}
+
+p {
+  font-weight: 400;
+}
+
+.display-text {
+  font-size: 4.5rem;
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--text-gray);
+  letter-spacing: -0.01em;
+}
+
+/* Navbar */
+.navbar {
+  padding: 1rem 0;
+  background-color: var(--light) !important;
+}
+
+.navbar-brand {
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.nav-link {
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.5rem 1rem !important;
+}
+
+/* Botones */
+.btn {
+  border-radius: 0;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--dark);
+  border-color: var(--dark);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-outline-primary {
+  border-color: var(--dark);
+  color: var(--dark);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--dark);
+  border-color: var(--dark);
+  color: var(--light);
+}
+
+/* Cards */
+.card {
+  border: none;
+  border-radius: 0;
+}
+
+.card-img-top {
+  border-radius: 0;
+  height: 300px;
+  object-fit: cover;
+}
+
+/* Hero section */
+.hero-section {
+  padding: 4rem 0;
+  position: relative;
+}
+
+.hero-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Formularios */
+.form-control {
+  border-radius: 0;
+  padding: 1rem;
+  border: 1px solid #000;
+  background-color: transparent;
+}
+
+.form-control:focus {
+  box-shadow: none;
+  border-color: var(--primary);
+}
+
+.form-label {
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+}
+
+/* Avatar */
+.avatar {
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 2rem;
+  background-color: var(--dark);
+  color: var(--light);
+}
+
+/* Tablas */
+.table {
+  border: none;
+}
+
+.table th {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+  border-top: none;
+  border-bottom: 2px solid var(--dark);
+}
+
+.table td {
+  border-bottom: 1px solid #eee;
+}
+
+/* Footer */
+footer {
+  background-color: var(--dark) !important;
+  padding: 1rem 0;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* Utilidades */
+.bg-primary {
+  background-color: var(--primary) !important;
+}
+
+.bg-dark {
+  background-color: var(--dark) !important;
+}
+
+.text-primary {
+  color: var(--primary) !important;
+}
+
+.border-primary {
+  border-color: var(--primary) !important;
+}
+
+.accent-box {
+  background-color: var(--primary);
+  padding: 2rem;
+  color: white;
+}
+
+.rotate-box {
+  transform: rotate(-5deg);
+}
+
+.big-number {
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--dark);
+}
+
+.badge {
+  border-radius: 0;
+  padding: 0.5em 0.8em;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.divider {
+  height: 1px;
+  background-color: var(--dark);
+  margin: 2rem 0;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* Notificaciones */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1050;
+  padding: 1rem 1.5rem;
+  border-left: 4px solid var(--dark);
+  background-color: white;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  max-width: 350px;
+}
+
+.notification.show {
+  transform: translateX(0);
+}
+
+.notification-success {
+  border-left-color: var(--success);
+}
+
+.notification-error {
+  border-left-color: var(--danger);
+}
+
+.notification-info {
+  border-left-color: var(--info);
+}
+
+.notification-warning {
+  border-left-color: var(--warning);
+}
+
+/* Búsqueda */
+.search-container {
+  position: relative;
+}
+
+.search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: white;
+  border: 1px solid #eee;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  max-height: 300px;
+  overflow-y: auto;
+  display: none;
+}
+
+.search-results.show {
+  display: block;
+}
+
+.search-item {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.search-item:hover {
+  background-color: #f9f9f9;
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  h1 {
+    font-size: 5rem;
+  }
+
+  h2 {
+    font-size: 3.5rem;
+  }
+
+  h3 {
+    font-size: 2.5rem;
+  }
+
+  .display-text {
+    font-size: 8rem;
+  }
+
+  .hero-section {
+    padding: 8rem 0;
+  }
+
+  .big-number {
+    font-size: 6rem;
+  }
+
+  .avatar {
+    width: 120px;
+    height: 120px;
+    font-size: 2.5rem;
+  }
+}
+
+/* Responsive tables */
+@media (max-width: 767px) {
+  .table-responsive-sm {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-mobile-stack thead {
+    display: none;
+  }
+
+  .table-mobile-stack tr {
+    display: block;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #eee;
+  }
+
+  .table-mobile-stack td {
+    display: block;
+    text-align: right;
+    border-bottom: 1px solid #eee;
+    position: relative;
+    padding-left: 50%;
+  }
+
+  .table-mobile-stack td:before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    width: 45%;
+    padding-left: 15px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-align: left;
+    text-transform: uppercase;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 576px) {
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+  }
+
+  .accent-box {
+    padding: 1.5rem;
+  }
+
+  body {
+    padding-bottom: 80px; /* More space for footer */
+  }
+
+  .navbar {
+    padding: 0.75rem 0;
+  }
+
+  .navbar-brand {
+    font-size: 1.25rem;
+  }
+
+  .divider {
+    margin: 1.5rem 0;
+  }
+}
+
+/* Fix for fixed footer on mobile */
+@media (max-height: 500px) {
+  footer {
+    position: relative;
+  }
+
+  body {
+    padding-bottom: 0;
+  }
+}

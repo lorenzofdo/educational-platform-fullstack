@@ -1,0 +1,602 @@
+{% extends "layout.html" %}
+{% block title %}Panel de Super Administrador{% endblock %}
+
+{% block content %}
+<section class="container my-4 my-md-5 py-4 py-md-5">
+  <div class="row">
+    <div class="col-12 mb-4 mb-md-5">
+      <h1>Panel de Super Administrador</h1>
+      <div class="divider"></div>
+    </div>
+  </div>
+
+  <!-- Dashboard Cards - Simplificados -->
+  <div class="row mb-5">
+    <div class="col-md-4 mb-4">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <div class="d-flex align-items-center mb-3">
+            <div class="bg-light-pink rounded p-2 me-3">
+              <i class="bi bi-people-fill text-danger fs-4"></i>
+            </div>
+            <h5 class="card-title mb-0">Usuarios Registrados</h5>
+          </div>
+          <p class="display-4 fw-bold text-danger">{{ total_usuarios }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <div class="d-flex align-items-center mb-3">
+            <div class="bg-light-green rounded p-2 me-3">
+              <i class="bi bi-book-fill text-success fs-4"></i>
+            </div>
+            <h5 class="card-title mb-0">Cursos Disponibles</h5>
+          </div>
+          <p class="display-4 fw-bold text-success">{{ total_cursos }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <div class="d-flex align-items-center mb-3">
+            <div class="bg-light-blue rounded p-2 me-3">
+              <i class="bi bi-clipboard-check text-info fs-4"></i>
+            </div>
+            <h5 class="card-title mb-0">Inscripciones Totales</h5>
+          </div>
+          <p class="display-4 fw-bold text-info">{{ total_inscripciones }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-5">
+    <div class="col-md-3 mb-4 mb-md-0">
+      <div class="nav flex-column nav-pills mb-4" id="v-pills-tab" role="tablist">
+        <button class="nav-link active mb-2 text-start" id="v-pills-dashboard-tab" data-bs-toggle="pill" data-bs-target="#v-pills-dashboard" type="button" role="tab">
+          <i class="bi bi-speedometer2 me-2"></i>Dashboard
+        </button>
+        <button class="nav-link mb-2 text-start" id="v-pills-users-tab" data-bs-toggle="pill" data-bs-target="#v-pills-users" type="button" role="tab">
+          <i class="bi bi-people-fill me-2"></i>Gestión de Usuarios
+        </button>
+        <button class="nav-link mb-2 text-start" id="v-pills-logs-tab" data-bs-toggle="pill" data-bs-target="#v-pills-logs" type="button" role="tab">
+          <i class="bi bi-journal-text me-2"></i>Logs del Sistema
+        </button>
+      </div>
+    </div>
+    
+    <div class="col-md-9">
+      <div class="tab-content" id="v-pills-tabContent">
+        <!-- Dashboard -->
+        <div class="tab-pane fade show active" id="v-pills-dashboard" role="tabpanel">
+          <h2 class="h3 mb-4">
+            <i class="bi bi-grid-1x2-fill me-2"></i>Dashboard
+          </h2>
+          
+          <h2 class="h3 mt-5 mb-4">
+            <i class="bi bi-activity me-2"></i>Actividad Reciente
+          </h2>
+          <div class="card border-0 shadow-sm">
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-hover table-mobile-stack">
+                  <thead class="table-light">
+                    <tr>
+                      <th><i class="bi bi-calendar-date me-2"></i>Fecha</th>
+                      <th><i class="bi bi-person me-2"></i>Usuario</th>
+                      <th><i class="bi bi-gear me-2"></i>Acción</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for log in system_logs[:5] %}
+                      {% if log.tipo == 'info' %}
+                      <tr>
+                        <td data-label="Fecha">
+                          <span class="badge bg-light text-dark">
+                            <i class="bi bi-clock me-1"></i>{{ log.fecha }}
+                          </span>
+                        </td>
+                        <td data-label="Usuario">
+                          <span class="fw-medium">{{ log.usuario }}</span>
+                        </td>
+                        <td data-label="Acción">
+                          <span class="text-primary">
+                            <i class="bi bi-info-circle me-1"></i>{{ log.mensaje }}
+                          </span>
+                        </td>
+                      </tr>
+                      {% endif %}
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Gestión de Usuarios -->
+        <div class="tab-pane fade" id="v-pills-users" role="tabpanel">
+          <h2 class="h3 mb-4">
+            <i class="bi bi-people-fill me-2"></i>Gestión de Usuarios
+          </h2>
+          
+          <div class="card border-0 shadow-sm">
+            <div class="card-body">
+              <div class="table-responsive mt-2">
+                <table class="table table-hover table-mobile-stack">
+                  <thead class="table-light">
+                    <tr>
+                      <th><i class="bi bi-hash me-1"></i>ID</th>
+                      <th><i class="bi bi-person me-1"></i>Nombre</th>
+                      <th><i class="bi bi-person-vcard me-1"></i>Apellido</th>
+                      <th><i class="bi bi-envelope me-1"></i>Email</th>
+                      <th><i class="bi bi-shield me-1"></i>Rol</th>
+                      <th><i class="bi bi-toggle-on me-1"></i>Estado</th>
+                      <th><i class="bi bi-gear me-1"></i>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for user in users %}
+                    <tr>
+                      <td data-label="ID">{{ user.id }}</td>
+                      <td data-label="Nombre">{{ user.nombre }}</td>
+                      <td data-label="Apellido">{{ user.apellido }}</td>
+                      <td data-label="Email">{{ user.email }}</td>
+                      <td data-label="Rol">
+                        {% if user.id_rol == 1 %}
+                          <span class="badge bg-danger rounded-pill">
+                            <i class="bi bi-star-fill me-1"></i>SUPER
+                          </span>
+                        {% elif user.id_rol == 2 %}
+                          <span class="badge bg-info rounded-pill">
+                            <i class="bi bi-mortarboard-fill me-1"></i>ADMIN
+                          </span>
+                        {% else %}
+                          <span class="badge bg-dark rounded-pill">
+                            <i class="bi bi-person-fill me-1"></i>USER
+                          </span>
+                        {% endif %}
+                      </td>
+                      <td data-label="Estado">
+                        {% if user.activo %}
+                          <span class="badge bg-success rounded-pill">
+                            <i class="bi bi-check-circle-fill me-1"></i>ACTIVO
+                          </span>
+                        {% else %}
+                          <span class="badge bg-secondary rounded-pill">
+                            <i class="bi bi-dash-circle-fill me-1"></i>INACTIVO
+                          </span>
+                        {% endif %}
+                      </td>
+                      <td data-label="Acciones">
+                        <div class="dropdown">
+                          <button class="btn btn-sm btn-outline-dark dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-three-dots-vertical"></i> Acciones
+                          </button>
+                          <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                            <li>
+                              <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#userDetailModal{{ user.id }}">
+                                <i class="bi bi-eye-fill me-2 text-primary"></i>Ver detalles
+                              </a>
+                            </li>
+                            <li>
+                              <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#changeRoleModal{{ user.id }}">
+                                <i class="bi bi-shield-fill me-2 text-success"></i>Cambiar rol
+                              </a>
+                            </li>
+                            {% if user.id != 1 %}
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                              <a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#deleteUserModal{{ user.id }}">
+                                <i class="bi bi-trash-fill me-2"></i>Eliminar usuario
+                              </a>
+                            </li>
+                            {% endif %}
+                          </ul>
+                        </div>
+                        
+                        <!-- Modal de Detalles -->
+                        <div class="modal fade" id="userDetailModal{{ user.id }}" tabindex="-1" aria-hidden="true">
+                          <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 shadow">
+                              <div class="modal-header bg-light">
+                                <h5 class="modal-title">
+                                  <i class="bi bi-person-badge me-2"></i>Detalles del usuario
+                                </h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                              </div>
+                              <div class="modal-body">
+                                <div class="row">
+                                  <div class="col-md-4 text-center mb-4 mb-md-0">
+                                    {% if get_imagen_usuario(user.id) %}
+                                      <img src="{{ url_for('static', filename=get_imagen_usuario(user.id)) }}" alt="{{ user.nombre }}" class="rounded-circle mb-3 border shadow-sm" style="width: 100px; height: 100px; object-fit: cover;">
+                                    {% else %}
+                                      <div style="width: 100px; height: 100px; background-color: #6c757d; color: #fff; font-size: 2rem;" class="d-flex align-items-center justify-content-center rounded-circle mx-auto mb-3 shadow-sm">
+                                        {{ user.email[:2] | upper }}
+                                      </div>
+                                    {% endif %}
+                                    <h5>{{ user.nombre }} {{ user.apellido }}</h5>
+                                    <p class="text-muted">
+                                      <i class="bi bi-envelope-fill me-1"></i>{{ user.email }}
+                                    </p>
+                                    {% if user.id_rol == 1 %}
+                                      <span class="badge bg-danger rounded-pill px-3 py-2">
+                                        <i class="bi bi-star-fill me-1"></i>SUPER
+                                      </span>
+                                    {% elif user.id_rol == 2 %}
+                                      <span class="badge bg-info rounded-pill px-3 py-2">
+                                        <i class="bi bi-mortarboard-fill me-1"></i>ADMIN
+                                      </span>
+                                    {% else %}
+                                      <span class="badge bg-dark rounded-pill px-3 py-2">
+                                        <i class="bi bi-person-fill me-1"></i>USER
+                                      </span>
+                                    {% endif %}
+                                  </div>
+                                  <div class="col-md-8">
+                                    <h6 class="border-bottom pb-2 mb-3">
+                                      <i class="bi bi-info-circle me-2"></i>Información del usuario
+                                    </h6>
+                                    <div class="mb-3">
+                                      <p class="mb-1"><strong><i class="bi bi-hash me-1"></i>ID</strong></p>
+                                      <p>{{ user.id }}</p>
+                                    </div>
+                                    <div class="mb-3">
+                                      <p class="mb-1"><strong><i class="bi bi-person me-1"></i>Nombre</strong></p>
+                                      <p>{{ user.nombre }}</p>
+                                    </div>
+                                    <div class="mb-3">
+                                      <p class="mb-1"><strong><i class="bi bi-person-vcard me-1"></i>Apellido</strong></p>
+                                      <p>{{ user.apellido }}</p>
+                                    </div>
+                                    <div class="mb-3">
+                                      <p class="mb-1"><strong><i class="bi bi-envelope me-1"></i>Email</strong></p>
+                                      <p>{{ user.email }}</p>
+                                    </div>
+                                    <div class="mb-3">
+                                      <p class="mb-1"><strong><i class="bi bi-shield me-1"></i>Rol</strong></p>
+                                      <p>{{ user.rol_nombre }}</p>
+                                    </div>
+                                    <div class="mb-3">
+                                      <p class="mb-1"><strong><i class="bi bi-toggle-on me-1"></i>Estado</strong></p>
+                                      <p>{% if user.activo %}
+                                        <span class="text-success"><i class="bi bi-check-circle-fill me-1"></i>ACTIVO</span>
+                                      {% else %}
+                                        <span class="text-secondary"><i class="bi bi-dash-circle-fill me-1"></i>INACTIVO</span>
+                                      {% endif %}</p>
+                                    </div>
+                                    <div class="mb-3">
+                                      <p class="mb-1"><strong><i class="bi bi-book me-1"></i>Cursos inscritos</strong></p>
+                                      <p>
+                                        <span class="badge bg-primary rounded-pill">
+                                          <i class="bi bi-mortarboard-fill me-1"></i>{{ get_cursos_usuario_count(user.id) }}
+                                        </span>
+                                      </p>
+                                    </div>
+                                  </div>
+                                </div>
+                                
+                                <h6 class="border-bottom pb-2 mb-3 mt-4">
+                                  <i class="bi bi-journal-bookmark me-2"></i>Cursos inscritos
+                                </h6>
+                                {% set cursos_usuario = get_cursos_usuario(user.id) %}
+                                {% if cursos_usuario %}
+                                  <ul class="list-group">
+                                    {% for curso in cursos_usuario %}
+                                      <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span><i class="bi bi-book me-2 text-primary"></i>{{ curso.nombre }}</span>
+                                        <span class="badge bg-primary rounded-pill">{{ curso.rol_usuario }}</span>
+                                      </li>
+                                    {% endfor %}
+                                  </ul>
+                                {% else %}
+                                  <div class="alert alert-light text-center">
+                                    <i class="bi bi-exclamation-circle me-2"></i>No está inscrito en ningún curso
+                                  </div>
+                                {% endif %}
+                              </div>
+                              <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                  <i class="bi bi-x-circle me-1"></i>Cerrar
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <!-- Modal de Cambio de Rol -->
+                        <div class="modal fade" id="changeRoleModal{{ user.id }}" tabindex="-1" aria-hidden="true">
+                          <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 shadow">
+                              <div class="modal-header bg-light">
+                                <h5 class="modal-title">
+                                  <i class="bi bi-shield me-2"></i>Cambiar rol de usuario
+                                </h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                              </div>
+                              <form action="{{ url_for('cambiar_rol_usuario', user_id=user.id) }}" method="post">
+                                <div class="modal-body">
+                                  <div class="alert alert-info">
+                                    <i class="bi bi-info-circle-fill me-2"></i>
+                                    Cambiar el rol de <strong>{{ user.nombre }} {{ user.apellido }}</strong>
+                                  </div>
+                                  <div class="mb-3">
+                                    <label class="form-label">
+                                      <i class="bi bi-shield-fill me-1"></i>Seleccionar nuevo rol
+                                    </label>
+                                    <select name="nuevo_rol" class="form-select" required>
+                                      <option value="1" {% if user.id_rol == 1 %}selected{% endif %}>
+                                        Super Administrador
+                                      </option>
+                                      <option value="2" {% if user.id_rol == 2 %}selected{% endif %}>
+                                        Profesor
+                                      </option>
+                                      <option value="3" {% if user.id_rol == 3 %}selected{% endif %}>
+                                        Usuario
+                                      </option>
+                                    </select>
+                                  </div>
+                                </div>
+                                <div class="modal-footer">
+                                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                    <i class="bi bi-x-circle me-1"></i>Cancelar
+                                  </button>
+                                  <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-circle me-1"></i>Guardar cambios
+                                  </button>
+                                </div>
+                              </form>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <!-- Modal de Eliminación -->
+                        {% if user.id != 1 %}
+                        <div class="modal fade" id="deleteUserModal{{ user.id }}" tabindex="-1" aria-hidden="true">
+                          <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 shadow">
+                              <div class="modal-header bg-danger text-white">
+                                <h5 class="modal-title">
+                                  <i class="bi bi-exclamation-triangle-fill me-2"></i>Eliminar usuario
+                                </h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                              </div>
+                              <div class="modal-body">
+                                <div class="text-center mb-4">
+                                  <i class="bi bi-trash-fill text-danger" style="font-size: 3rem;"></i>
+                                </div>
+                                <p>¿Estás seguro de que deseas eliminar al usuario <strong>{{ user.nombre }} {{ user.apellido }}</strong>?</p>
+                                <div class="alert alert-warning">
+                                  <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                  Esta acción no se puede deshacer.
+                                </div>
+                              </div>
+                              <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                  <i class="bi bi-x-circle me-1"></i>Cancelar
+                                </button>
+                                <form action="{{ url_for('eliminar_usuario', user_id=user.id) }}" method="post">
+                                  <button type="submit" class="btn btn-danger">
+                                    <i class="bi bi-trash-fill me-1"></i>Eliminar
+                                  </button>
+                                </form>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        {% endif %}
+                      </td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Logs del Sistema -->
+        <div class="tab-pane fade" id="v-pills-logs" role="tabpanel">
+          <h2 class="h3 mb-4">
+            <i class="bi bi-journal-text me-2"></i>Logs del Sistema
+          </h2>
+          
+          <div class="card border-0 shadow-sm">
+            <div class="card-body">
+              <div class="mb-3">
+                <div class="row align-items-center">
+                  <div class="col">
+                    <h4 class="h4">
+                      <i class="bi bi-list-check me-2"></i>Registro de actividades
+                    </h4>
+                  </div>
+                  <div class="col-auto">
+                    <div class="btn-group" role="group">
+                      <button type="button" class="btn btn-sm btn-outline-primary active" id="btn-all-logs">
+                        <i class="bi bi-grid-3x3 me-1"></i>Todos
+                      </button>
+                      <button type="button" class="btn btn-sm btn-outline-success" id="btn-info-logs">
+                        <i class="bi bi-info-circle me-1"></i>Info
+                      </button>
+                      <button type="button" class="btn btn-sm btn-outline-warning" id="btn-warning-logs">
+                        <i class="bi bi-exclamation-triangle me-1"></i>Warning
+                      </button>
+                      <button type="button" class="btn btn-sm btn-outline-danger" id="btn-error-logs">
+                        <i class="bi bi-x-octagon me-1"></i>Error
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover table-mobile-stack" id="logs-table">
+                  <thead class="table-light">
+                    <tr>
+                      <th><i class="bi bi-calendar-date me-1"></i>Fecha</th>
+                      <th><i class="bi bi-tag me-1"></i>Tipo</th>
+                      <th><i class="bi bi-person me-1"></i>Usuario</th>
+                      <th><i class="bi bi-chat-text me-1"></i>Mensaje</th>
+                      <th><i class="bi bi-pc-display me-1"></i>IP</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for log in system_logs %}
+                      <tr class="log-row {{ log.tipo }}-log">
+                        <td data-label="Fecha">
+                          <span class="badge bg-light text-dark">
+                            <i class="bi bi-clock me-1"></i>{{ log.fecha }}
+                          </span>
+                        </td>
+                        <td data-label="Tipo">
+                          {% if log.tipo == 'info' %}
+                            <span class="badge bg-success rounded-pill">
+                              <i class="bi bi-info-circle-fill me-1"></i>INFO
+                            </span>
+                          {% elif log.tipo == 'warning' %}
+                            <span class="badge bg-warning text-dark rounded-pill">
+                              <i class="bi bi-exclamation-triangle-fill me-1"></i>WARNING
+                            </span>
+                          {% else %}
+                            <span class="badge bg-danger rounded-pill">
+                              <i class="bi bi-x-octagon-fill me-1"></i>ERROR
+                            </span>
+                          {% endif %}
+                        </td>
+                        <td data-label="Usuario">
+                          <span class="fw-medium">{{ log.usuario }}</span>
+                        </td>
+                        <td data-label="Mensaje">
+                          {% if log.tipo == 'info' %}
+                            <span class="text-success">
+                              <i class="bi bi-check-circle me-1"></i>{{ log.mensaje }}
+                            </span>
+                          {% elif log.tipo == 'warning' %}
+                            <span class="text-warning">
+                              <i class="bi bi-exclamation-circle me-1"></i>{{ log.mensaje }}
+                            </span>
+                          {% else %}
+                            <span class="text-danger">
+                              <i class="bi bi-x-circle me-1"></i>{{ log.mensaje }}
+                            </span>
+                          {% endif %}
+                        </td>
+                        <td data-label="IP">
+                          <span class="badge bg-secondary">
+                            <i class="bi bi-pc me-1"></i>{{ log.ip if log.ip else 'N/A' }}
+                          </span>
+                        </td>
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Estilos personalizados para los fondos de iconos -->
+<style>
+  .bg-light-pink {
+    background-color: rgba(255, 92, 92, 0.1);
+  }
+  .bg-light-green {
+    background-color: rgba(40, 167, 69, 0.1);
+  }
+  .bg-light-blue {
+    background-color: rgba(23, 162, 184, 0.1);
+  }
+</style>
+
+<!-- Asegúrate de incluir Bootstrap Icons en el head del layout -->
+{% block extra_head %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+{% endblock %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Filtrado de logs
+  const btnAllLogs = document.getElementById('btn-all-logs');
+  const btnInfoLogs = document.getElementById('btn-info-logs');
+  const btnWarningLogs = document.getElementById('btn-warning-logs');
+  const btnErrorLogs = document.getElementById('btn-error-logs');
+  
+  btnAllLogs.addEventListener('click', function() {
+    document.querySelectorAll('.log-row').forEach(row => {
+      row.style.display = '';
+    });
+    btnAllLogs.classList.add('active');
+    btnInfoLogs.classList.remove('active');
+    btnWarningLogs.classList.remove('active');
+    btnErrorLogs.classList.remove('active');
+  });
+  
+  btnInfoLogs.addEventListener('click', function() {
+    document.querySelectorAll('.log-row').forEach(row => {
+      if (row.classList.contains('info-log')) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+    btnAllLogs.classList.remove('active');
+    btnInfoLogs.classList.add('active');
+    btnWarningLogs.classList.remove('active');
+    btnErrorLogs.classList.remove('active');
+  });
+  
+  btnWarningLogs.addEventListener('click', function() {
+    document.querySelectorAll('.log-row').forEach(row => {
+      if (row.classList.contains('warning-log')) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+    btnAllLogs.classList.remove('active');
+    btnInfoLogs.classList.remove('active');
+    btnWarningLogs.classList.add('active');
+    btnErrorLogs.classList.remove('active');
+  });
+  
+  btnErrorLogs.addEventListener('click', function() {
+    document.querySelectorAll('.log-row').forEach(row => {
+      if (row.classList.contains('error-log')) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+    btnAllLogs.classList.remove('active');
+    btnInfoLogs.classList.remove('active');
+    btnWarningLogs.classList.remove('active');
+    btnErrorLogs.classList.add('active');
+  });
+  
+  // Verificar si hay parámetros en la URL para mostrar notificaciones
+  const urlParams = new URLSearchParams(window.location.search);
+  
+  if (urlParams.has('rol_actualizado')) {
+    showNotification('Rol actualizado', 'El rol del usuario ha sido actualizado correctamente.', 'success');
+  }
+  
+  if (urlParams.has('eliminacion_exitosa')) {
+    showNotification('Usuario eliminado', 'El usuario ha sido eliminado correctamente.', 'success');
+  }
+  
+  if (urlParams.has('warning_test')) {
+    showNotification('Log de prueba', 'Se ha generado un log de advertencia de prueba.', 'warning');
+  }
+
+  if (urlParams.has('error')) {
+    showNotification('Error', urlParams.get('error_msg') || 'Ha ocurrido un error.', 'error');
+  }
+});
+</script>
+{% endblock %}

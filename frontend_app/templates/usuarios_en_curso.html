@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+{% block title %}Usuarios inscritos{% endblock %}
+{% block content %}
+<section class="container my-4 my-md-5 py-4 py-md-5">
+<div class="row">
+  <div class="col-12 mb-4 mb-md-5">
+    <h1>{{ curso.nombre }}</h1>
+    <p class="subtitle">Lista de usuarios inscritos en este curso</p>
+    <div class="divider"></div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12">
+    <div class="table-responsive">
+      <table class="table table-mobile-stack">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Rol</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for user in usuarios %}
+          <tr>
+            <td data-label="Nombre">
+              <div class="d-flex align-items-center">
+                {% set imagen_usuario = get_imagen_usuario(user.id) %}
+                {% if imagen_usuario %}
+                  <div class="me-3">
+                    <img src="{{ url_for('static', filename=imagen_usuario) }}" alt="{{ user.nombre }}" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;">
+                  </div>
+                {% else %}
+                  <div style="width: 40px; height: 40px; background-color: #000; color: #fff;" class="d-flex align-items-center justify-content-center rounded-circle me-3">
+                    {{ user.nombre[:1] }}{{ user.apellido[:1] }}
+                  </div>
+                {% endif %}
+                <div>
+                  {{ user.nombre }} {{ user.apellido }}
+                </div>
+              </div>
+            </td>
+            <td data-label="Email">{{ user.email }}</td>
+            <td data-label="Rol"><span class="badge bg-{{ 'primary' if user.rol == 'Profesor' else 'dark' }}">{{ user.rol }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="mt-4">
+      <a href="{{ url_for('courses') }}" class="btn btn-outline-primary">
+        Volver a cursos
+      </a>
+    </div>
+  </div>
+</div>
+</section>
+{% endblock %}
